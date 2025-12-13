@@ -1,0 +1,25 @@
+services:
+  clienta:
+    build: .
+    networks:
+      - securedrop-network
+    stdin_open: true
+    tty: true
+
+  clientb:
+    build: .
+    networks:
+      - securedrop-network
+    stdin_open: true
+    tty: true
+
+  clientc:
+    build: .
+    networks:
+      - securedrop-network
+    stdin_open: true
+    tty: true
+
+networks:
+  securedrop-network:
+    driver: bridge
