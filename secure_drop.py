@@ -192,7 +192,44 @@ def main():
                     print(f"{decrypted} is online")
 
         elif command == "send":
-            print("Send file functionality not yet implemented.")
+            from network import send_tls_file
+            contacts = list_contacts(email)
+            if not contacts:
+                print("No contacts found.")
+                continue
+            print("Your contacts:")
+            for idx, c in enumerate(contacts):
+                print(f"  {idx}: {c}")
+            try:
+                sel = int(input("Select contact index: ").strip())
+                recipient = contacts[sel]
+            except Exception:
+                print("Invalid selection.")
+                continue
+            filepath = input("Path to file: ").strip()
+            host = input("Receiver host [127.0.0.1]: ").strip() or "127.0.0.1"
+            port = int(input("Receiver port [5555]: ").strip() or "5555")
+            try:
+                send_tls_file(sender_email=email,
+                              recipient_email=recipient,
+                              server_host=host,
+                              server_port=port,
+                              filepath=filepath)
+            except Exception as e:
+                print(f"Send failed: {e}")
+
+        elif command == "recv":
+            from network import start_tls_receiver
+            host = input("Bind host [0.0.0.0]: ").strip() or "0.0.0.0"
+            port = int(input("Bind port [5555]: ").strip() or "5555")
+            save_dir = input("Save dir [inbox]: ").strip() or "inbox"
+            try:
+                start_tls_receiver(user_email=email,
+                                   bind_host=host,
+                                   bind_port=port,
+                                   save_dir=save_dir)
+            except Exception as e:
+                print(f"Receiver error: {e}")
 
         elif command == "exit":
             exit(0)
