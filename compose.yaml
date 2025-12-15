@@ -3,6 +3,8 @@ services:
     build: .
     networks:
       - securedrop-network
+    volumes:
+      - ./certs:/app/certs
     stdin_open: true
     tty: true
 
@@ -10,6 +12,8 @@ services:
     build: .
     networks:
       - securedrop-network
+    volumes:
+      - ./certs:/app/certs
     stdin_open: true
     tty: true
 
@@ -17,6 +21,8 @@ services:
     build: .
     networks:
       - securedrop-network
+    volumes:
+      - ./certs:/app/certs
     stdin_open: true
     tty: true
 

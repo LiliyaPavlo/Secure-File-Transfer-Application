@@ -1,9 +1,12 @@
-FROM python:3.13
+FROM python:3.11-slim
+
+RUN apt-get update && apt-get install -y openssl
+RUN pip install cryptography pycryptodome
 
 WORKDIR /app
-
 COPY . /app
 
-RUN pip install -r requirements.txt
+VOLUME ["/app/certs"]
+RUN chmod +x entrypoint.sh
 
-CMD ["python", "secure_drop.py"]
+ENTRYPOINT ["./entrypoint.sh"]

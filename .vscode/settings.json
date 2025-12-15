@@ -1,0 +1,6 @@
+{
+    "python.defaultInterpreterPath": "C:\\Python313\\python.exe",
+    "python.analysis.extraPaths": [
+        "${workspaceFolder}/Lib/site-packages"
+    ]
+}
